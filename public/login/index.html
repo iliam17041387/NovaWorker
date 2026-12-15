@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Nova Worker — Sign in</title>
+<link rel="icon" type="image/svg+xml" href="/logo-mark.svg" />
+<link rel="alternate icon" href="/logo.png" />
+<link rel="apple-touch-icon" href="/logo.png" />
+<meta name="apple-mobile-web-app-title" content="Nova Worker" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#f4f6fb" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preload" href="/fonts/vazirmatn-var.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+@font-face{font-family:'Vazirmatn';src:url('/fonts/vazirmatn-var.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --c2:#f7f9fc; --bd:#e6eaf1; --bd2:#dde2eb;
+  --tx:#101622; --tx2:#445066; --mu:#8a93a6;
+  --ac:#0ea5c4; --ac2:#7c3aed;
+  --ac-soft:rgba(14,165,196,.10); --ac2-soft:rgba(124,58,237,.10);
+  --grad:linear-gradient(120deg,#0891b2,#7c3aed);
+  --ring:rgba(8,145,178,.22); --dg:#e5484d; --ok:#16a34a; --wn:#b45309;
+  --shadow:0 1px 2px rgba(20,40,80,.04),0 22px 50px rgba(40,60,110,.13);
+  --shadow-sm:0 1px 2px rgba(20,40,80,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{
+  min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px 18px;
+  font-family:'Vazirmatn','Inter',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  color:var(--tx); background:var(--bg);
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(760px 420px at 14% -8%, rgba(14,165,196,.16), transparent 62%),
+    radial-gradient(680px 420px at 92% 4%, rgba(124,58,237,.14), transparent 58%),
+    radial-gradient(900px 520px at 50% 118%, rgba(14,165,196,.10), transparent 60%);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+  background-image:linear-gradient(rgba(16,22,34,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(16,22,34,.035) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(680px 560px at 50% 42%,#000 20%,transparent 78%);
+          mask-image:radial-gradient(680px 560px at 50% 42%,#000 20%,transparent 78%);
+}
+.wrap{width:100%;max-width:432px}
+
+/* top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;min-width:0}
+.brand .lg{
+  width:44px;height:44px;border-radius:13px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#fff,#f6f9fd);border:1px solid var(--bd);
+  box-shadow:0 6px 16px rgba(40,60,110,.10),inset 0 1px 0 #fff;overflow:hidden;
+}
+.brand .lg img{width:32px;height:32px;object-fit:contain;display:block}
+.brand .bt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand .bt strong{font-size:17px;font-weight:800;letter-spacing:-.3px}
+.brand .bt small{font-size:11px;font-weight:600;color:var(--mu);letter-spacing:.4px}
+
+/* language switch */
+.lang{display:flex;gap:3px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:3px;flex:0 0 auto;box-shadow:var(--shadow-sm)}
+.lang button{
+  border:none;background:transparent;color:var(--mu);font:inherit;font-size:12px;font-weight:700;
+  padding:7px 12px;border-radius:9px;cursor:pointer;transition:.14s;letter-spacing:.2px;
+}
+.lang button:hover{color:var(--tx2)}
+.lang button.on{background:var(--grad);color:#fff;box-shadow:0 4px 12px rgba(8,145,178,.28)}
+
+/* card */
+.card{
+  position:relative;background:var(--card);border:1px solid var(--bd);border-radius:20px;
+  padding:30px 28px 24px;box-shadow:var(--shadow);overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:4px;
+  background:var(--grad);opacity:.95;
+}
+.head{margin-bottom:22px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;letter-spacing:1.2px;
+  text-transform:uppercase;color:var(--ac);background:var(--ac-soft);border:1px solid rgba(14,165,196,.18);
+  padding:5px 10px;border-radius:999px;margin-bottom:13px;
+}
+.eyebrow svg{width:13px;height:13px}
+h1{font-size:24px;font-weight:800;letter-spacing:-.5px;line-height:1.25}
+.sub{margin-top:7px;font-size:13px;line-height:1.65;color:var(--tx2)}
+.field{margin-top:2px}
+label{display:block;font-size:12.5px;color:var(--tx2);font-weight:600;margin-bottom:8px}
+.pwwrap{position:relative}
+input[type=password],input[type=text]{
+  width:100%;background:var(--c2);border:1px solid var(--bd2);border-radius:13px;
+  padding:14px 15px;color:var(--tx);font-size:14.5px;font-family:inherit;outline:none;transition:.14s;
+  padding-inline-end:50px;
+}
+input::placeholder{color:#a7afbf}
+input:focus{border-color:var(--ac);background:#fff;box-shadow:0 0 0 4px var(--ring)}
+input:disabled{opacity:.65}
+.peek{
+  position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:8px;
+  width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+  background:transparent;border:none;color:var(--mu);cursor:pointer;border-radius:9px;transition:.14s;padding:0;
+}
+.peek:hover{color:var(--ac);background:var(--ac-soft)}
+.peek svg{width:20px;height:20px;display:block}
+.peek .off{display:none}
+.peek.on .on{display:none}
+.peek.on .off{display:block}
+
+.err{
+  display:none;align-items:flex-start;gap:7px;margin-top:12px;padding:10px 12px;border-radius:10px;
+  font-size:12.5px;line-height:1.5;color:var(--dg);background:rgba(229,72,77,.08);border:1px solid rgba(229,72,77,.18);
+}
+.err.show{display:flex}
+.err svg{width:15px;height:15px;flex:0 0 auto;margin-top:2px}
+
+.exp{
+  display:none;align-items:center;gap:10px;margin-bottom:16px;padding:11px 12px;border-radius:11px;
+  font-size:12.5px;line-height:1.55;color:var(--wn);background:rgba(180,83,9,.07);border:1px solid rgba(180,83,9,.18);
+}
+.exp.show{display:flex}
+.exp svg{width:17px;height:17px;flex:0 0 auto}
+.exp div{display:flex;flex-direction:column;min-width:0}
+.exp b{font-size:12.5px;font-weight:800;color:var(--wn)}
+.exp span{color:var(--tx2);font-size:11.5px}
+.exp .exp-n{margin-inline-start:auto;flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--wn);background:rgba(180,83,9,.1);border:1px solid rgba(180,83,9,.2)}
+
+button.go{
+  width:100%;margin-top:18px;padding:14px;border:none;border-radius:13px;
+  background:var(--grad);color:#fff;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  box-shadow:0 10px 24px rgba(8,145,178,.26);transition:transform .14s,box-shadow .14s,filter .14s;
+}
+button.go:hover{filter:brightness(1.04);box-shadow:0 12px 28px rgba(8,145,178,.32);transform:translateY(-1px)}
+button.go:active{transform:translateY(0)}
+button.go:disabled{cursor:default;opacity:.85;transform:none}
+button.go svg{width:18px;height:18px}
+.spin{display:none;width:17px;height:17px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+button.go.loading .spin{display:block}
+button.go.loading .go-ico{display:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.secure{
+  display:flex;align-items:center;justify-content:center;gap:7px;margin-top:18px;padding-top:16px;
+  border-top:1px dashed var(--bd);font-size:11.5px;color:var(--mu);text-align:center;
+}
+.secure svg{width:14px;height:14px;flex:0 0 auto;color:var(--ok)}
+
+.social{display:flex;gap:9px;margin-top:16px}
+.social a{
+  flex:1;display:flex;align-items:center;justify-content:center;height:42px;
+  background:var(--card);border:1px solid var(--bd);border-radius:12px;color:var(--tx2);
+  text-decoration:none;transition:.15s;box-shadow:var(--shadow-sm);
+}
+.social a:hover{border-color:var(--bd2);color:var(--ac);transform:translateY(-1px);box-shadow:0 9px 20px rgba(40,60,110,.12)}
+.social a svg{width:19px;height:19px;flex-shrink:0}
+.foot{text-align:center;color:var(--mu);font-size:11.5px;margin-top:16px;line-height:1.6}
+
+@media (max-width:460px){
+  body{padding:18px 14px}
+  .card{padding:26px 20px 20px;border-radius:18px}
+  h1{font-size:22px}
+  input[type=password],input[type=text]{font-size:16px;padding:15px;padding-inline-end:52px}
+  button.go{padding:15px}
+  .lang button{min-height:38px;padding:7px 10px}
+  .social a{height:46px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="brand" href="/admin" aria-label="Nova Worker">
+      <span class="lg"><img src="/logo-mark.svg" alt="Nova Worker" /></span>
+      <span class="bt"><strong>Nova Worker</strong><small data-i18n="kicker">Control Panel</small></span>
+    </a>
+    <div class="lang" id="lg" role="group" aria-label="Language">
+      <button type="button" data-l="fa" class="on">فا</button>
+      <button type="button" data-l="en">EN</button>
+      <button type="button" data-l="ru">РУ</button>
+    </div>
+  </div>
+
+  <main class="card">
+    <div class="head">
+      <span class="eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span data-i18n="badge">Secure access</span>
+      </span>
+      <h1 id="title" data-i18n="title">ورود به پنل مدیریت</h1>
+      <p class="sub" id="sub" data-i18n="sub">برای ادامه، رمز عبور مدیر را وارد کنید.</p>
+    </div>
+
+    <div class="exp" id="exp" role="status" aria-live="polite">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <div><b data-i18n="exp_t">نشست شما بسته شد</b><span data-i18n="exp_d">برای امنیت، لطفاً دوباره وارد شوید.</span></div>
+      <span class="exp-n" id="exp-n">3</span>
+    </div>
+
+    <form id="form" novalidate>
+      <div class="field">
+        <label id="lpw" for="pw" data-i18n="label">رمز عبور</label>
+        <div class="pwwrap">
+          <input id="pw" type="password" placeholder="••••••••" autocomplete="current-password" spellcheck="false" autofocus />
+          <button type="button" class="peek" id="peek" aria-label="Show password">
+            <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="err" id="er" role="alert" aria-live="assertive">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="er-t"></span>
+      </div>
+
+      <button class="go" id="go" type="submit">
+        <span class="spin" aria-hidden="true"></span>
+        <svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        <span id="go-t" data-i18n="go">ورود</span>
+      </button>
+    </form>
+
+    <div class="secure">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+      <span data-i18n="secure">محافظت‌شده توسط Cloudflare Worker شما</span>
+    </div>
+  </main>
+
+  <div class="social">
+    <a href="https://novaproxy.online" target="_blank" rel="noopener noreferrer" title="Website" aria-label="Website">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    </a>
+    <a href="https://t.me/irnova_proxy" target="_blank" rel="noopener noreferrer" title="Telegram" aria-label="Telegram">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.6 18.9 19.2c-.23 1.01-.83 1.26-1.68.78l-4.64-3.42-2.24 2.16c-.25.25-.46.46-.94.46l.33-4.73 8.6-7.77c.37-.33-.08-.52-.58-.19l-10.63 6.7-4.58-1.43c-1-.31-1.01-1 .21-1.48l17.9-6.9c.83-.31 1.56.19 1.29 1.45z"/></svg>
+    </a>
+    <a href="https://www.youtube.com/@novaproxyir" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.76-1.77C19.34 5.13 12 5.13 12 5.13s-7.34 0-8.84.4A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.76 1.77c1.5.4 8.84.4 8.84.4s7.34 0 8.84-.4a2.5 2.5 0 0 0 1.76-1.77C23 15.2 23 12 23 12zM9.75 15.5v-7l6.25 3.5-6.25 3.5z"/></svg>
+    </a>
+    <a href="https://instagram.com/irnova_proxy" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.216.598 1.772 1.153.509.5.902 1.105 1.153 1.772.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122 0 2.717-.01 3.056-.06 4.122-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 0 1-1.153 1.772 4.89 4.89 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06-2.717 0-3.056-.01-4.122-.06-1.065-.05-1.79-.218-2.428-.465a4.89 4.89 0 0 1-1.772-1.153 4.904 4.904 0 0 1-1.153-1.772c-.248-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12c0-2.717.01-3.056.06-4.122.05-1.066.217-1.79.465-2.428a4.88 4.88 0 0 1 1.153-1.772A4.897 4.897 0 0 1 5.45 2.525c.638-.248 1.362-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6.5-.25a1.25 1.25 0 1 0-2.5 0 1.25 1.25 0 0 0 2.5 0zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>
+    </a>
+  </div>
+
+  <div class="foot" id="ft" data-i18n="ft">Nova Worker · Beta-0.0.1 · آبان ۱۴۰۵</div>
+</div>
+
+<script>
+var L={
+  fa:{
+    kicker:'پنل مدیریت',badge:'دسترسی امن',
+    title:'ورود به پنل مدیریت',sub:'برای ادامه، رمز عبور مدیر را وارد کنید.',
+    label:'رمز عبور',ph:'رمز عبور خود را وارد کنید',show:'نمایش رمز',hide:'پنهان‌کردن رمز',
+    go:'ورود',loading:'در حال ورود…',
+    empty:'رمز عبور را وارد کنید.',bad:'رمز عبور اشتباه است. دوباره تلاش کنید.',
+    net:'ارتباط با سرور برقرار نشد. اتصال خود را بررسی کنید.',
+    rate:'تلاش‌های زیاد. کمی بعد دوباره امتحان کنید.',
+    exp_t:'نشست شما بسته شد',exp_d:'برای امنیت، لطفاً دوباره وارد شوید.',
+    secure:'محافظت‌شده توسط Cloudflare Worker شما',
+    ft:'Nova Worker · Beta-0.0.1 · آبان ۱۴۰۵'
+  },
+  en:{
+    kicker:'Control Panel',badge:'Secure access',
+    title:'Sign in to the panel',sub:'Enter your admin password to continue.',
+    label:'Password',ph:'Enter your password',show:'Show password',hide:'Hide password',
+    go:'Sign in',loading:'Signing in…',
+    empty:'Enter your password.',bad:'Wrong password. Please try again.',
+    net:'Could not reach the server. Check your connection.',
+    rate:'Too many attempts. Please try again later.',
+    exp_t:'Your session was closed',exp_d:'For security, please sign in again.',
+    secure:'Protected by your Cloudflare Worker',
+    ft:'Nova Worker · Beta-0.0.1 · Aban 1405'
+  },
+  ru:{
+    kicker:'Панель управления',badge:'Безопасный вход',
+    title:'Вход в панель',sub:'Введите пароль администратора, чтобы продолжить.',
+    label:'Пароль',ph:'Введите пароль',show:'Показать пароль',hide:'Скрыть пароль',
+    go:'Войти',loading:'Вход…',
+    empty:'Введите пароль.',bad:'Неверный пароль. Попробуйте снова.',
+    net:'Не удалось связаться с сервером. Проверьте соединение.',
+    rate:'Слишком много попыток. Попробуйте позже.',
+    exp_t:'Сеанс закрыт',exp_d:'В целях безопасности войдите снова.',
+    secure:'Защищено вашим Cloudflare Worker',
+    ft:'Nova Worker · Beta-0.0.1 · Абан 1405'
+  }
+};
+var lang='fa';
+try{var sl=localStorage.getItem('nova-lang');if(sl&&L[sl])lang=sl;}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function apply(){
+  var t=L[lang];
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(lang==='fa')?'rtl':'ltr';
+  document.title='Nova Worker — '+t.title;
+  [].forEach.call(document.querySelectorAll('[data-i18n]'),function(el){
+    var k=el.getAttribute('data-i18n'); if(t[k]) el.textContent=t[k];
+  });
+  $('pw').placeholder=t.ph;
+  $('peek').setAttribute('aria-label',$('pw').type==='password'?t.show:t.hide);
+  [].forEach.call(document.querySelectorAll('#lg button'),function(b){b.classList.toggle('on',b.dataset.l===lang)});
+  if(erOpen) showErr(errKey);
+}
+var erOpen=false,errKey='';
+function showErr(k){
+  errKey=k;erOpen=true;
+  $('er-t').textContent=L[lang][k]||L[lang].bad;
+  $('er').classList.add('show');
+}
+function clearErr(){erOpen=false;errKey='';$('er').classList.remove('show')}
+
+$('lg').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  lang=b.dataset.l;try{localStorage.setItem('nova-lang',lang)}catch(e){}
+  apply();clearErr();
+});
+
+$('peek').addEventListener('click',function(){
+  var i=$('pw');var show=i.type==='password';
+  i.type=show?'text':'password';
+  this.classList.toggle('on',show);
+  this.setAttribute('aria-label',show?L[lang].hide:L[lang].show);
+  i.focus();
+});
+
+var busy=false;
+function setBusy(v){
+  busy=v;
+  var b=$('go');
+  b.disabled=v;b.classList.toggle('loading',v);
+  $('go-t').textContent=v?L[lang].loading:L[lang].go;
+  $('pw').disabled=v;
+}
+
+async function login(){
+  if(busy)return;
+  clearErr();
+  var pw=$('pw').value;
+  if(!pw){showErr('empty');$('pw').focus();return;}
+  setBusy(true);
+  try{
+    var r=await fetch('/login',{
+      method:'POST',
+      credentials:'same-origin',
+      headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:'password='+encodeURIComponent(pw)
+    });
+    var j=null;
+    try{ j=await r.json(); }catch(e){ j=null; }
+    if(j && j.success===true){
+      location.replace('/admin');
+      return;
+    }
+    if(r.status===429){ showErr('rate'); }
+    else { showErr('bad'); }
+    $('pw').select();
+  }catch(e){
+    showErr('net');
+  }
+  setBusy(false);
+}
+
+$('form').addEventListener('submit',function(e){e.preventDefault();login();});
+$('pw').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();login();}});
+apply();
+
+/* session expired notice: show the error with a 3 second countdown, then allow signing in again */
+(function(){
+  if(!/(?:^|[?&])expired=1(?:&|$)/.test(location.search))return;
+  try{history.replaceState(null,'',location.pathname)}catch(e){}
+  var box=$('exp'),n=$('exp-n'),left=3;
+  if(n)n.textContent=left;
+  if(box)box.classList.add('show');
+  var timer=setInterval(function(){
+    left-=1;
+    if(left<=0){
+      clearInterval(timer);
+      if(box)box.classList.remove('show');
+      try{$('pw').focus()}catch(e){}
+      return;
+    }
+    if(n)n.textContent=left;
+  },1000);
+})();
+
+</script>
+</body>
+</html>
